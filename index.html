@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"/>
+    <title>TASKS</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="icon" href="./microsoft-to-do-2017-08-14.webp" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="main">
+        <div class="top">
+            <h1 id="title">JUST  DO  IT</h1>
+        </div>
+        <div class="bottom">
+            <div id="form">
+                <form>
+                    <input class="todo-input" type="text" placeholder="Add a task." id="userinput">
+                    <button type="button" class="todo-btn" id="addtodobutton">I Got This!</button>
+                </form>
+            </div>
+            <div id="datetimediv">
+                <p><span id="datetime" style="font-size: 22px;"></span></p>
+                <script src="time.js"></script>
+            </div>
+        </div>
+        <div class="tasks">
+            <ul class="todo-items-container" id="todoItemsContainer">
+            </ul>
+            <button class="save" id="savetodobutton">save</button>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+*{
+    margin: 0;;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    box-sizing: border-box;
+}
+html,body{
+    min-height: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 0.001%;
+}
+.main{
+    min-height: 100vh;
+    width: 100%;
+    color: #ffdfdb;
+    background: black;
+    /* background-image:linear-gradient(145deg, #4462aa 0%, #0f1d37 100%); */
+    /* background-image: linear-gradient(to top, #ff0844 0%, #ffb199 100%); */
+    background-image: linear-gradient(-225deg, #132247 0%, #577bb6 50%, #eaf7fa 100%);
+    /* background: linear-gradient(90deg,rgba(2, 0, 36, 1) 0%, rgba(54, 54, 201, 1) 38%, rgba(0, 212, 255, 1) 100%); */
+}
+.top{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 80px;
+    font-size: 9vh;
+}
+#title{
+    font-family: serif;
+    font-weight: 500;
+    letter-spacing: 1;
+    margin-bottom: 3vh;
+}
+.form{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.bottom{
+    display: flex;
+    flex-direction: column;
+    gap: 5vh;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+.todo-input{
+    background-color: rgb(53, 52, 52);
+    padding: 1vh 5vh;
+    width: 300px;
+    border-top-left-radius: 2vh;
+    border-bottom-left-radius: 2vh;
+    font-size: 18px;
+    color:#ffdfdb;
+;
+}
+.todo-btn{
+    background-color: #ffdfdb;
+    color: rgb(53, 52, 52);
+    padding: 1vh 5vh;
+    border-top-right-radius: 2vh;
+    border-bottom-right-radius: 2vh;
+    font-size: 18px;
+
+}
+#datetime{
+    color: #ffdfdb;
+}
+.tasks{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.todo-items-container {
+  margin: 0px;
+  padding: 0px;
+}
+.todo-item-container {
+  margin-top: 15px;
+  display: flex;
+  flex-direction: row;
+  background: transparent;
+  border-radius: 10px;
+}
+.checkbox-input {
+  width: 20px;
+  height: 20px;
+  margin-top: 12px;
+  margin-right: 12px;
+}
+.label-container {
+  background-color: rgb(53, 52, 52);
+  width: 20vw;
+  border-style: solid;
+  border-width: 5px;
+  border-color: #096f92;
+  border-right: none;
+  border-top: none;
+  border-bottom: none;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: row;
+}
+.checkbox-label {
+  font-family: "Roboto";
+  font-size: 16px;
+  font-weight: 400;
+  width: 82%;
+  margin: 0px;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  padding-left: 20px;
+  padding-right: 20px;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+
+.delete-icon-container {
+  width: 18%;
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  background-color:transparent;
+}
+
+.delete-icon {
+  font-size: 5px;
+}
+.checked{
+    text-decoration: line-through;
+    opacity: 0.5;
+}
+
+.save{
+    margin-top: 5vh;
+    margin-bottom: 5vh;
+    background-color: #ffdfdb;
+    color: rgb(53, 52, 52);
+    padding: 5px 15px;
+    border-radius: 5px;
+}
+
+/* Small Phone: < 480px */
+@media (max-width: 480px) {
+    .top {
+        padding-top: 40px;
+        font-size: 6vh;
+    }
+    #title {
+        font-size: 5vh;
+        margin-bottom: 2vh;
+    }
+    .bottom {
+        gap: 3vh;
+        margin-bottom: 10px;
+    }
+    .todo-input {
+        width: 200px;
+        padding: 0.8vh 3vh;
+        font-size: 14px;
+    }
+    .todo-btn {
+        padding: 0.8vh 3vh;
+        font-size: 14px;
+    }
+    .label-container {
+        width: 60vw;
+    }
+    .checkbox-label {
+        font-size: 14px;
+        padding: 8px 15px;
+    }
+    .delete-icon {
+        font-size: 24px;
+    }
+    .checkbox-input {
+        width: 18px;
+        height: 18px;
+        margin-top: 10px;
+    }
+}
+
+/* Medium Phone: 481px - 640px */
+@media (min-width: 481px) and (max-width: 640px) {
+    .top {
+        padding-top: 50px;
+        font-size: 7vh;
+    }
+    #title {
+        font-size: 6vh;
+        margin-bottom: 2.5vh;
+    }
+    .bottom {
+        gap: 4vh;
+        margin-bottom: 15px;
+    }
+    .todo-input {
+        width: 250px;
+        padding: 0.9vh 4vh;
+        font-size: 16px;
+    }
+    .todo-btn {
+        padding: 0.9vh 4vh;
+        font-size: 16px;
+    }
+    .label-container {
+        width: 50vw;
+    }
+    .checkbox-label {
+        font-size: 15px;
+        padding: 9px 18px;
+    }
+    .delete-icon {
+        font-size: 26px;
+    }
+    .checkbox-input {
+        width: 19px;
+        height: 19px;
+        margin-top: 11px;
+    }
+}
+
+/* Big Phone: 641px - 768px */
+@media (min-width: 641px) and (max-width: 768px) {
+    .top {
+        padding-top: 60px;
+        font-size: 8vh;
+    }
+    #title {
+        font-size: 7vh;
+        margin-bottom: 3vh;
+    }
+    .bottom {
+        gap: 4.5vh;
+        margin-bottom: 18px;
+    }
+    .todo-input {
+        width: 280px;
+        padding: 1vh 4.5vh;
+        font-size: 17px;
+    }
+    .todo-btn {
+        padding: 1vh 4.5vh;
+        font-size: 17px;
+    }
+    .label-container {
+        width: 40vw;
+    }
+    .checkbox-label {
+        font-size: 15.5px;
+        padding: 9.5px 19px;
+    }
+    .delete-icon {
+        font-size: 28px;
+    }
+    .checkbox-input {
+        width: 19.5px;
+        height: 19.5px;
+        margin-top: 11.5px;
+    }
+}
+
+/* Tablet: 769px - 1024px */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .top {
+        padding-top: 70px;
+        font-size: 8.5vh;
+    }
+    #title {
+        font-size: 7.5vh;
+        margin-bottom: 3vh;
+    }
+    .bottom {
+        gap: 5vh;
+        margin-bottom: 20px;
+    }
+    .todo-input {
+        width: 320px;
+        padding: 1vh 5vh;
+        font-size: 18px;
+    }
+    .todo-btn {
+        padding: 1vh 5vh;
+        font-size: 18px;
+    }
+    .label-container {
+        width: 30vw;
+    }
+    .checkbox-label {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+    .delete-icon {
+        font-size: 30px;
+    }
+    .checkbox-input {
+        width: 20px;
+        height: 20px;
+        margin-top: 12px;
+    }
+}
+
+/* iPad: 1025px - 1200px */
+@media (min-width: 1025px) and (max-width: 1200px) {
+    .top {
+        padding-top: 75px;
+        font-size: 9vh;
+    }
+    #title {
+        font-size: 8vh;
+        margin-bottom: 3.5vh;
+    }
+    .bottom {
+        gap: 5.5vh;
+        margin-bottom: 22px;
+    }
+    .todo-input {
+        width: 350px;
+        padding: 1.1vh 5.5vh;
+        font-size: 19px;
+    }
+    .todo-btn {
+        padding: 1.1vh 5.5vh;
+        font-size: 19px;
+    }
+    .label-container {
+        width: 25vw;
+    }
+    .checkbox-label {
+        font-size: 16.5px;
+        padding: 10.5px 21px;
+    }
+    .delete-icon {
+        font-size: 31px;
+    }
+    .checkbox-input {
+        width: 20.5px;
+        height: 20.5px;
+        margin-top: 12.5px;
+    }
+}
+
+/* Small Laptop: 1201px - 1366px */
+@media (min-width: 1201px) and (max-width: 1366px) {
+    .top {
+        padding-top: 80px;
+        font-size: 9.5vh;
+    }
+    #title {
+        font-size: 8.5vh;
+        margin-bottom: 3.5vh;
+    }
+    .bottom {
+        gap: 5.5vh;
+        margin-bottom: 25px;
+    }
+    .todo-input {
+        width: 380px;
+        padding: 1.2vh 6vh;
+        font-size: 20px;
+    }
+    .todo-btn {
+        padding: 1.2vh 6vh;
+        font-size: 20px;
+    }
+    .label-container {
+        width: 22vw;
+    }
+    .checkbox-label {
+        font-size: 17px;
+        padding: 11px 22px;
+    }
+    .delete-icon {
+        font-size: 32px;
+    }
+    .checkbox-input {
+        width: 21px;
+        height: 21px;
+        margin-top: 13px;
+    }
+}
+
+/* Big Laptop: 1367px - 1600px */
+@media (min-width: 1367px) and (max-width: 1600px) {
+    .top {
+        padding-top: 85px;
+        font-size: 10vh;
+    }
+    #title {
+        font-size: 9vh;
+        margin-bottom: 4vh;
+    }
+    .bottom {
+        gap: 6vh;
+        margin-bottom: 28px;
+    }
+    .todo-input {
+        width: 400px;
+        padding: 1.3vh 6.5vh;
+        font-size: 21px;
+    }
+    .todo-btn {
+        padding: 1.3vh 6.5vh;
+        font-size: 21px;
+    }
+    .label-container {
+        width: 20vw;
+    }
+    .checkbox-label {
+        font-size: 17.5px;
+        padding: 11.5px 23px;
+    }
+    .delete-icon {
+        font-size: 33px;
+    }
+    .checkbox-input {
+        width: 21.5px;
+        height: 21.5px;
+        margin-top: 13.5px;
+    }
+}
+
+/* Desktop: 1601px - 1920px */
+@media (min-width: 1601px) and (max-width: 1920px) {
+    .top {
+        padding-top: 90px;
+        font-size: 10.5vh;
+    }
+    #title {
+        font-size: 9.5vh;
+        margin-bottom: 4vh;
+    }
+    .bottom {
+        gap: 6.5vh;
+        margin-bottom: 30px;
+    }
+    .todo-input {
+        width: 420px;
+        padding: 1.4vh 7vh;
+        font-size: 22px;
+    }
+    .todo-btn {
+        padding: 1.4vh 7vh;
+        font-size: 22px;
+    }
+    .label-container {
+        width: 18vw;
+    }
+    .checkbox-label {
+        font-size: 18px;
+        padding: 12px 24px;
+    }
+    .delete-icon {
+        font-size: 34px;
+    }
+    .checkbox-input {
+        width: 22px;
+        height: 22px;
+        margin-top: 14px;
+    }
+}
+
+/* Ultra Large and Wide Screen: >1920px */
+@media (min-width: 1921px) {
+    .top {
+        padding-top: 100px;
+        font-size: 11vh;
+    }
+    #title {
+        font-size: 10vh;
+        margin-bottom: 4.5vh;
+    }
+    .bottom {
+        gap: 7vh;
+        margin-bottom: 35px;
+    }
+    .todo-input {
+        width: 450px;
+        padding: 1.5vh 7.5vh;
+        font-size: 23px;
+    }
+    .todo-btn {
+        padding: 1.5vh 7.5vh;
+        font-size: 23px;
+    }
+    .label-container {
+        width: 16vw;
+    }
+    .checkbox-label {
+        font-size: 18.5px;
+        padding: 12.5px 25px;
+    }
+    .delete-icon {
+        font-size: 35px;
+    }
+    .checkbox-input {
+        width: 22.5px;
+        height: 22.5px;
+        margin-top: 14.5px;
+    }
+}
